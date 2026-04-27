@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     description: "Guiding young children through their most critical developmental years with experienced teachers and engaging activities.",
     type: "website",
   },
+  other: {
+    'facebook-domain-verification': 'ym0zgxd2x5vstxgzttygqu4h462gyw',
+  },
 };
 
 export default function RootLayout({
