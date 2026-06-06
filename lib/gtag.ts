@@ -14,13 +14,13 @@ export const GOOGLE_ADS_ID = 'AW-17979190143';
 // Fill these in to start counting real conversions in Google Ads. Until a
 // label is set, we still fire a GA-style `event` (useful if you add GA4/GTM
 // later) but skip the Ads conversion so nothing fake is reported.
+// The only two conversions we count: someone texting to book an appointment,
+// and someone tapping the phone number to call. Paste the label from each
+// Google Ads conversion action (the part after the slash in
+// `send_to: 'AW-17979190143/XXXX'`).
 export const CONVERSION_LABELS = {
-  contactLead: '', // e.g. 'abcDEFgh1jk'
-  careersLead: '',
-  phoneCall: '',
-  emailClick: '',
-  whatsappClick: '',
-  smsClick: '',
+  appointmentSms: '', // e.g. 'abcDEFgh1jk' — "Book Appointment (SMS)" action
+  phoneCall: '', //              — "Phone Call" action
 } as const;
 
 type GtagFn = (...args: unknown[]) => void;

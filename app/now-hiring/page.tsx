@@ -4,7 +4,7 @@ import Hero from '@/components/Hero';
 import Section from '@/components/Section';
 import Card from '@/components/Card';
 import { useState } from 'react';
-import { trackEvent, trackConversion } from '@/lib/gtag';
+import { trackEvent } from '@/lib/gtag';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -38,9 +38,9 @@ export default function NowHiring() {
         return;
       }
 
-      // Only fire the conversion after the application really went through.
+      // Job applications are tracked as a plain event, not a Google Ads
+      // conversion (the only conversions we count are SMS appointment + call).
       trackEvent('generate_lead', { form: 'careers' });
-      trackConversion('careersLead');
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', role: '', message: '' });
     } catch {
