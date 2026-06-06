@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SMS_HREF } from '@/lib/contact';
 
 interface HeroProps {
   title: string;
@@ -24,10 +25,13 @@ export default function Hero({
         <div className="absolute inset-0 z-0">
           <Image
             src={backgroundImage}
-            alt="Background"
+            alt=""
             fill
-            className="object-cover"
             priority
+            fetchPriority="high"
+            sizes="100vw"
+            quality={75}
+            className="object-cover"
           />
         </div>
       )}
@@ -89,13 +93,13 @@ export default function Hero({
           
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
             <a
-              href="#contact"
+              href={SMS_HREF}
               className="px-10 py-5 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-1 text-center"
             >
               Get Started
             </a>
             <a
-              href="#contact"
+              href={SMS_HREF}
               className="px-10 py-5 rounded-full bg-white/90 backdrop-blur-sm text-text-charcoal font-bold text-lg hover:bg-white transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1 text-center border-2 border-sky-blue/30"
             >
               Schedule A Tour

@@ -1,6 +1,7 @@
 import Hero from '@/components/Hero';
 import Section from '@/components/Section';
 import Card from '@/components/Card';
+import { SMS_HREF } from '@/lib/contact';
 
 export const metadata = {
   title: 'Location | KIDDIECARE Center',
@@ -116,7 +117,7 @@ export default function Location() {
                   We welcome you to visit our facility! Schedule a tour to see our classrooms, meet our teachers, and experience the KIDDIECARE difference.
                 </p>
                 <a
-                  href="/#contact"
+                  href={SMS_HREF}
                   className="inline-block px-6 py-3 rounded-full bg-sky-blue/40 text-text-charcoal font-semibold hover:bg-sky-blue/60 transition-all duration-200 shadow-md hover:shadow-lg"
                 >
                   Contact Us

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { SMS_HREF } from '@/lib/contact';
 
 export default function Footer() {
   return (
@@ -68,7 +69,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#contact" className="text-text-charcoal/80 hover:text-accent-orange transition-colors text-sm">
+                <a href={SMS_HREF} className="text-text-charcoal/80 hover:text-accent-orange transition-colors text-sm">
                   Contact Us
                 </a>
               </li>
@@ -81,7 +82,7 @@ export default function Footer() {
               Join the KIDDIECARE family today and give your child the best start in life.
             </p>
             <a
-              href="#contact"
+              href={SMS_HREF}
               className="inline-block px-6 py-3 rounded-full bg-accent-orange text-white font-semibold text-sm hover:bg-accent-orange/90 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               Schedule a Tour

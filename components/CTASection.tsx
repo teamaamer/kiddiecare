@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SMS_HREF, isExternalHref } from '@/lib/contact';
 
 interface CTASectionProps {
   title: string;
@@ -15,7 +16,7 @@ export default function CTASection({
   title,
   description,
   primaryText = 'Schedule A Tour',
-  primaryLink = '/contact',
+  primaryLink = SMS_HREF,
   secondaryText,
   secondaryLink,
   phone,
@@ -31,12 +32,21 @@ export default function CTASection({
           <p className="text-lg text-text-charcoal/70 mb-8">{description}</p>
         )}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link
-            href={primaryLink}
-            className="px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
-          >
-            {primaryText}
-          </Link>
+          {isExternalHref(primaryLink) ? (
+            <a
+              href={primaryLink}
+              className="px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
+            >
+              {primaryText}
+            </a>
+          ) : (
+            <Link
+              href={primaryLink}
+              className="px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
+            >
+              {primaryText}
+            </Link>
+          )}
           {secondaryText && secondaryLink && (
             <Link
               href={secondaryLink}

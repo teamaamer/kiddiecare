@@ -2,6 +2,7 @@ import Hero from '@/components/Hero';
 import Section from '@/components/Section';
 import Card from '@/components/Card';
 import Link from 'next/link';
+import { SMS_HREF } from '@/lib/contact';
 
 export const metadata = {
   title: 'Parent Resources | KIDDIECARE Center',
@@ -168,7 +169,7 @@ export default function Resources() {
             Quick Links
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <a href="/#contact" className="block">
+            <a href={SMS_HREF} className="block">
               <Card className="bg-white/95 hover:bg-white transition-all cursor-pointer">
                 <div className="mb-3 flex justify-center">
                   <svg className="w-12 h-12 text-accent-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -182,7 +183,7 @@ export default function Resources() {
               </Card>
             </a>
 
-            <a href="/#contact" className="block">
+            <a href={SMS_HREF} className="block">
               <Card className="bg-white/95 hover:bg-white transition-all cursor-pointer">
                 <div className="mb-3 flex justify-center">
                   <svg className="w-12 h-12 text-accent-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -237,7 +238,7 @@ export default function Resources() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="/#contact"
+              href={SMS_HREF}
               className="px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
             >
               Contact Us

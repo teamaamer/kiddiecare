@@ -4,6 +4,9 @@ import Hero from '@/components/Hero';
 import Section from '@/components/Section';
 import Card from '@/components/Card';
 import { useState } from 'react';
+import { trackEvent, trackConversion } from '@/lib/gtag';
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function NowHiring() {
   const [formData, setFormData] = useState({
@@ -13,11 +16,37 @@ export default function NowHiring() {
     role: '',
     message: '',
   });
+  const [status, setStatus] = useState<Status>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Thank you for your application! We will review it and contact you soon.');
-    setFormData({ name: '', email: '', phone: '', role: '', message: '' });
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ formType: 'careers', ...formData }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.ok) {
+        setStatus('error');
+        setErrorMessage(data.error || 'Something went wrong. Please try again or email us.');
+        return;
+      }
+
+      // Only fire the conversion after the application really went through.
+      trackEvent('generate_lead', { form: 'careers' });
+      trackConversion('careersLead');
+      setStatus('success');
+      setFormData({ name: '', email: '', phone: '', role: '', message: '' });
+    } catch {
+      setStatus('error');
+      setErrorMessage('We could not reach the server. Please try again or email us.');
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -235,11 +264,23 @@ export default function NowHiring() {
                 </p>
               </div>
 
+              {status === 'success' && (
+                <div className="rounded-2xl bg-gentle-green/20 border-2 border-gentle-green/40 px-4 py-3 text-text-charcoal font-semibold">
+                  ✅ Thank you! Your application has been submitted. We&apos;ll review it and contact you soon.
+                </div>
+              )}
+              {status === 'error' && (
+                <div className="rounded-2xl bg-red-100 border-2 border-red-300 px-4 py-3 text-red-700 font-semibold">
+                  ⚠️ {errorMessage}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1"
+                disabled={status === 'submitting'}
+                className="w-full px-8 py-4 rounded-full bg-accent-orange text-white font-bold text-lg hover:bg-accent-orange/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
               >
-                Submit Application
+                {status === 'submitting' ? 'Submitting…' : 'Submit Application'}
               </button>
             </form>
           </Card>

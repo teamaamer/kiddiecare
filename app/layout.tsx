@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackgroundMusic from "@/components/BackgroundMusic";
+import Analytics from "@/components/Analytics";
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -53,6 +54,7 @@ export default function RootLayout({
       <body
         className={`${fredoka.variable} ${nunito.variable} antialiased`}
       >
+        <Analytics />
         <Navbar />
         {children}
         <Footer />

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import { SMS_HREF } from '@/lib/contact';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,7 +59,7 @@ export default function Navbar() {
 
           <div className="hidden lg:flex items-center">
             <a
-              href="#contact"
+              href={SMS_HREF}
               className="px-6 py-2 rounded-full bg-accent-orange text-white font-semibold text-sm hover:bg-accent-orange/90 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               Contact Us
@@ -103,7 +104,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="#contact"
+              href={SMS_HREF}
               onClick={() => setIsOpen(false)}
               className="block px-4 py-3 rounded-2xl bg-accent-orange text-white font-semibold text-center"
             >
